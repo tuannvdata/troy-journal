@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-16T10:00:00Z",
+  "started_at": "2026-12-16",
+  "plans": [
+    { "n": 1, "name_vi": "Lõi phía sau", "name_en": "Core backend", "status": "done" },
+    { "n": 2, "name_vi": "Màn Trò chuyện", "name_en": "Chat screen", "status": "active" },
+    { "n": 3, "name_vi": "Trí nhớ", "name_en": "Memory", "status": "todo" },
+    { "n": 4, "name_vi": "Giọng nói", "name_en": "Voice", "status": "todo" },
+    { "n": 5, "name_vi": "Connectors", "name_en": "Connectors", "status": "todo" },
+    { "n": 6, "name_vi": "Riêng tư + đánh giá", "name_en": "Privacy + eval", "status": "todo" }
+  ],
+  "stats": { "plans_done": 1, "plans_total": 6, "tests_passed": 41, "tests_total": 41, "modules": 8, "days": 1,
+             "history": { "tests_passed": [35, 41], "modules": [8] } },
+  "milestones": [
+    { "date": "2026-12-16", "kind": "plan_done", "text_vi": "Plan 1 hoàn thành", "text_en": "Plan 1 complete" },
+    { "date": "2026-12-16", "kind": "review_fixed", "text_vi": "Review: 4 lỗi quan trọng → đã sửa", "text_en": "Review: 4 important bugs → fixed" },
+    { "date": "2026-12-16", "kind": "tests_changed", "text_vi": "Test: 35 → 41", "text_en": "Tests: 35 → 41" },
+    { "date": "2026-12-16", "kind": "spec_approved", "text_vi": "Spec v1 được duyệt", "text_en": "Spec v1 approved" },
+    { "date": "2026-12-16", "kind": "design_locked", "text_vi": "Chốt diện mạo", "text_en": "Visual identity locked" }
+  ],
+  "activity": [{ "date": "2026-12-16", "commits": 16 }],
+  "tests_history": [{ "date": "2026-12-16", "passed": 41, "total": 41 }]
+}
