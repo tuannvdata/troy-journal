@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import { render } from 'astro:content';
+import { t, href, locale, type Lang } from '../lib/i18n';
+import type { PostRef } from '../lib/posts';
+interface Props { lang: Lang; post: PostRef; entry: any }
+const { lang, post, entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<Base lang={lang} title={`${post.title} — Troy`}>
+  <Header lang={lang} path={`journal/${post.slug}/`} />
+  <article class="glass">
+    <div class="mono"><span class="tag">{post.tag}</span> · {post.date.toLocaleDateString(locale(lang), { timeZone: 'UTC' })}
+      {!post.translated && <span class="nt"> · {t(lang, 'notTranslated')}</span>}</div>
+    <h1 lang={post.lang}>{post.title}</h1>
+    <div class="body" lang={post.lang}><Content /></div>
+    <a class="mono back" href={href(lang, '')}>{t(lang, 'back')}</a>
+  </article>
+</Base>
+<style>
+  article{margin-top:28px;padding:28px 32px;max-width:760px}
+  h1{font-weight:300;color:#fff;font-size:28px;margin:10px 0 18px}
+  .body{line-height:1.75;color:#cfd6df;font-size:15.5px}
+  .body :global(h2){font-weight:400;color:#fff;font-size:19px;margin-top:28px}
+  .tag{color:var(--amb2)}.nt{color:#ff8a3a}.back{display:inline-block;margin-top:24px}
+</style>

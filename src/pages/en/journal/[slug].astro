@@ -1,0 +1,11 @@
+---
+import { getCollection } from 'astro:content';
+import Post from '../../../views/Post.astro';
+import { pickPosts } from '../../../lib/posts';
+export async function getStaticPaths() {
+  const all = await getCollection('journal');
+  return pickPosts(all, 'en').map(post => ({ params: { slug: post.slug }, props: { post, entry: all.find(e => e.id === post.id) } }));
+}
+const { post, entry } = Astro.props;
+---
+<Post lang="en" post={post} entry={entry} />

@@ -1,0 +1,39 @@
+---
+import { t, locale, type Lang } from '../lib/i18n';
+import { journal } from '../lib/schema';
+import { linePath, niceMax } from '../lib/charts';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const box = { w: 520, h: 170, l: 30, b: 22, t: 8, r: 8 };
+const pts = journal.tests_history;
+const vals = pts.map(p => p.passed);
+const max = niceMax(vals);
+const { d, area, pts: xy } = linePath(vals, max, box);
+const grid = [0, max / 2, max];
+const y = (v: number) => box.h - box.b - (v / max) * (box.h - box.b - box.t);
+const fmt = (s: string) => new Date(s + 'T00:00:00Z').toLocaleDateString(locale(lang), { day: '2-digit', month: 'short', timeZone: 'UTC' });
+const colW = xy.length > 1 ? (xy[1][0] - xy[0][0]) : 40;
+---
+<section class="glass chart">
+  <div class="mono">{t(lang, 'testsOverTime')}</div>
+  <svg viewBox={`0 0 ${box.w} ${box.h}`} preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="tg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffb347" stop-opacity=".28" /><stop offset="1" stop-color="#ffb347" stop-opacity="0" /></linearGradient></defs>
+    {grid.map(g => <><line x1={box.l} x2={box.w} y1={y(g)} y2={y(g)} stroke="#ffffff14" /><text x={box.l - 6} y={y(g) + 3} text-anchor="end" class="ax">{g}</text></>)}
+    {area && <path d={area} fill="url(#tg)" />}
+    <path d={d} fill="none" stroke="#ffb347" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+    {xy.length > 0 && <>
+      <circle cx={xy.at(-1)![0]} cy={xy.at(-1)![1]} r="4" fill="#ffb347" stroke="#131923" stroke-width="2" />
+      <text x={xy.at(-1)![0] - 6} y={xy.at(-1)![1] - 10} text-anchor="end" class="lab">{vals.at(-1)}</text>
+    </>}
+    {xy.map(([x], i) => <rect x={x - colW / 2} y="0" width={colW} height={box.h} fill="transparent"
+       data-tip={`<b>${pts[i].passed}</b>/${pts[i].total} ${t(lang, 'testsUnit')} · ${fmt(pts[i].date)}`} />)}
+  </svg>
+  <table class="sr-only"><caption>{t(lang, 'testsOverTime')}</caption><tr><th>{t(lang, 'date')}</th><th>{t(lang, 'value')}</th></tr>
+    {pts.map(p => <tr><td>{p.date}</td><td>{p.passed}/{p.total}</td></tr>)}</table>
+</section>
+<style>
+  .chart{padding:14px 16px}
+  svg{width:100%;height:170px;display:block;margin-top:8px;overflow:visible}
+  .ax{fill:#6f7888;font:10px ui-monospace,Menlo,monospace}
+  .lab{fill:#dfe5ee;font:11px Inter,system-ui}
+</style>

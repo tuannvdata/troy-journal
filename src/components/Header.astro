@@ -1,0 +1,26 @@
+---
+import { t, href, type Lang } from '../lib/i18n';
+import { journal } from '../lib/schema';
+interface Props { lang: Lang; path?: string }
+const { lang, path = '' } = Astro.props;
+const active = journal.plans.find(p => p.status === 'active');
+---
+<header>
+  <div>
+    <a href={href(lang, '')} class="mono">{t(lang, 'brand')}</a>
+    <h1>{t(lang, 'title')}</h1>
+    {active && <div class="mono"><span class="dot"></span>{t(lang, 'inProgress')} · Plan {active.n}/{journal.stats.plans_total} — {lang === 'vi' ? active.name_vi : active.name_en}</div>}
+  </div>
+  <nav class="lang" aria-label="Language">
+    <a href={href('vi', path)} class:list={[{ on: lang === 'vi' }]} hreflang="vi">VI</a>
+    <a href={href('en', path)} class:list={[{ on: lang === 'en' }]} hreflang="en">EN</a>
+  </nav>
+</header>
+<style>
+  header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+  h1{font-weight:300;font-size:34px;margin:0 0 6px;color:#fff}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--amb);box-shadow:0 0 10px var(--amb);margin-right:6px}
+  .lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0c1016}
+  .lang a{color:var(--mut);padding:8px 14px}
+  .lang a.on{color:#fff;background:#ffffff10;box-shadow:inset 0 -2px 0 var(--amb)}
+</style>

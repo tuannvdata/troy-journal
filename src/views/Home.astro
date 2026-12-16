@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import StatCards from '../components/StatCards.astro';
+import ProgressMap from '../components/ProgressMap.astro';
+import ContributionGrid from '../components/ContributionGrid.astro';
+import TestsChart from '../components/TestsChart.astro';
+import CommitsChart from '../components/CommitsChart.astro';
+import PostList from '../components/PostList.astro';
+import MilestoneList from '../components/MilestoneList.astro';
+import Tooltip from '../components/Tooltip.astro';
+import { t, type Lang } from '../lib/i18n';
+import { getPosts } from '../lib/posts';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const posts = await getPosts(lang);
+---
+<Base lang={lang} title={`${t(lang, 'title')} — Troy`}>
+  <Header lang={lang} />
+  <StatCards lang={lang} />
+  <ProgressMap lang={lang} />
+  <ContributionGrid lang={lang} />
+  <div class="charts"><TestsChart lang={lang} /><CommitsChart lang={lang} /></div>
+  <div class="cols"><PostList lang={lang} posts={posts} /><MilestoneList lang={lang} /></div>
+  <Tooltip />
+</Base>
+<style>
+  .charts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .cols{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-top:14px}
+  @media(max-width:820px){.charts,.cols{grid-template-columns:1fr}}
+</style>

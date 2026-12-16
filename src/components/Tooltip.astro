@@ -1,0 +1,12 @@
+<div class="tip" id="tip" role="status" aria-live="polite"></div>
+<script>
+  const tip = document.getElementById('tip')!;
+  document.addEventListener('mousemove', (e) => {
+    const el = (e.target as HTMLElement).closest('[data-tip]') as HTMLElement | null;
+    if (!el) { tip.style.display = 'none'; return; }
+    tip.innerHTML = el.dataset.tip!;
+    tip.style.display = 'block';
+    tip.style.left = Math.min(innerWidth - 200, e.clientX + 14) + 'px';
+    tip.style.top = e.clientY + 14 + 'px';
+  });
+</script>

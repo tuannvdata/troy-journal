@@ -1,0 +1,69 @@
+---
+import { t, type Lang } from '../lib/i18n';
+import { journal } from '../lib/schema';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const plans = journal.plans.map(p => ({ n: p.n, name: lang === 'vi' ? p.name_vi : p.name_en, s: p.status }));
+---
+<section class="glass map" data-plans={JSON.stringify(plans)}>
+  <div class="mono label">{t(lang, 'map')}</div>
+  <canvas aria-hidden="true"></canvas>
+  <ol class="sr-only">{plans.map(p => <li>Plan {p.n}: {p.name} — {p.s}</li>)}</ol>
+  {plans.map(p => (
+    <div class:list={['glass', 'node', p.s]}>
+      <span class="mono">Plan {p.n} · {p.s === 'done' ? '✓' : p.s === 'active' ? '●' : '○'}</span><b>{p.name}</b>
+    </div>
+  ))}
+</section>
+<style>
+  .map{position:relative;height:300px;padding:14px 16px;overflow:hidden}
+  .label{position:relative;z-index:2}
+  canvas{position:absolute;inset:0;width:100%;height:100%}
+  .node{position:absolute;transform:translate(-50%,-50%);width:150px;padding:10px 12px;font-size:12.5px;z-index:2}
+  .node b{display:block;font-weight:400;color:#fff;font-size:13.5px;margin-top:3px}
+  .done{border-color:#f59e0b66}.active{border-color:#fff8;box-shadow:0 0 30px #f59e0b33}.todo{opacity:.55}
+  @media(max-width:700px){.map{height:520px}}
+</style>
+<script>
+  const map = document.querySelector<HTMLElement>('.map')!;
+  const cv = map.querySelector('canvas')!, ctx = cv.getContext('2d')!;
+  const plans: { s: string }[] = JSON.parse(map.dataset.plans!);
+  const nodes = [...map.querySelectorAll<HTMLElement>('.node')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W = 0, H = 0, pos: [number, number][] = [];
+  function place() {
+    const r = map.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+    W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const narrow = W < 700, k = plans.length - 1 || 1;
+    pos = plans.map((_, i) => narrow ? [W / 2, 70 + i * ((H - 100) / k)] : [90 + i * ((W - 180) / k), H / 2 + (i % 2 ? 38 : -38)]);
+    nodes.forEach((n, i) => { n.style.left = pos[i][0] + 'px'; n.style.top = pos[i][1] + 'px'; });
+  }
+  addEventListener('resize', place); place();
+  const wave = (t: number, s: number) => Math.sin(t * .9 + s) * .55 + Math.sin(t * 1.7 + s * 2.3) * .3;
+  const strands: { i: number; seed: number; amp: number; off: number; t: number }[] = [];
+  for (let i = 0; i < plans.length - 1; i++) for (let k = 0; k < 6; k++)
+    strands.push({ i, seed: Math.random() * 99, amp: 6 + Math.random() * 14, off: (k - 2.5) * 5, t: Math.random() });
+  const GLOW: [number, number][] = [[18, .03], [9, .06], [4, .12], [1.8, .3], [.6, .95]];
+  let T = 0, last = performance.now();
+  function frame(now: number) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now; T += dt * 2.2;
+    ctx.clearRect(0, 0, W, H); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+    for (const s of strands) {
+      const [x0, y0] = pos[s.i], [x1, y1] = pos[s.i + 1], live = plans[s.i].s === 'done';
+      const a = wave(T * .6, s.seed) * s.amp, b = wave(T * .5, s.seed + 3) * s.amp, mx = (x0 + x1) / 2;
+      const c1: [number, number] = [mx + a, y0 + s.off + b], c2: [number, number] = [mx - a, y1 + s.off - b];
+      const p = new Path2D(); p.moveTo(x0, y0); p.bezierCurveTo(c1[0], c1[1], c2[0], c2[1], x1, y1);
+      const rgb = live ? '255,190,100' : '140,160,200', al = live ? 1 : .35;
+      for (const [w, o] of GLOW) { ctx.lineWidth = w; ctx.strokeStyle = `rgba(${rgb},${o * al})`; ctx.stroke(p); }
+      if (live && !reduce) {
+        s.t = (s.t + dt * .18) % 1; const t = s.t, u = 1 - t;
+        const x = u*u*u*x0 + 3*u*u*t*c1[0] + 3*u*t*t*c2[0] + t*t*t*x1, y = u*u*u*y0 + 3*u*u*t*c1[1] + 3*u*t*t*c2[1] + t*t*t*y1;
+        const g = ctx.createRadialGradient(x, y, 0, x, y, 9);
+        g.addColorStop(0, `rgba(255,255,255,${Math.sin(t * Math.PI)})`); g.addColorStop(1, 'rgba(255,200,120,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 9, 0, 7); ctx.fill();
+      }
+    }
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+</script>

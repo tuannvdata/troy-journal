@@ -1,0 +1,24 @@
+---
+import { t, href, locale, type Lang } from '../lib/i18n';
+import type { PostRef } from '../lib/posts';
+interface Props { lang: Lang; posts: PostRef[] }
+const { lang, posts } = Astro.props;
+const fmt = (d: Date) => d.toLocaleDateString(locale(lang), { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' });
+---
+<section class="glass">
+  <div class="sec mono"><span>{t(lang, 'journal')}</span><span>{posts.length}</span></div>
+  {posts.map(p => (
+    <a class="post" href={href(lang, `journal/${p.slug}/`)}>
+      <div class="mono"><span class="tag">{p.tag}</span> · {fmt(p.date)}{!p.translated && <span class="nt"> · {t(lang, 'notTranslated')}</span>}</div>
+      <h3 lang={p.lang}>{p.title}</h3><p lang={p.lang}>{p.summary}</p>
+    </a>
+  ))}
+</section>
+<style>
+  .sec{padding:14px 16px 6px;display:flex;justify-content:space-between}
+  .post{display:block;padding:16px 18px;border-bottom:1px solid #ffffff0d}
+  .post:last-child{border-bottom:0}.post:hover{background:#ffffff06}
+  h3{margin:6px 0 4px;font-weight:400;color:#fff;font-size:17px}
+  p{margin:0;color:#aab3c2;font-size:13.5px;line-height:1.55}
+  .tag{color:var(--amb2)}.nt{color:#ff8a3a}
+</style>
