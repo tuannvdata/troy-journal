@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T11:31:07Z",
+  "updated_at": "2026-12-16T11:46:41Z",
   "started_at": "2026-12-16",
   "plans": [
     {
@@ -13,13 +13,13 @@
       "n": 2,
       "name_vi": "Màn Trò chuyện",
       "name_en": "Chat screen",
-      "status": "active"
+      "status": "done"
     },
     {
       "n": 3,
       "name_vi": "Trí nhớ",
       "name_en": "Memory",
-      "status": "todo"
+      "status": "active"
     },
     {
       "n": 4,
@@ -41,10 +41,10 @@
     }
   ],
   "stats": {
-    "plans_done": 1,
+    "plans_done": 2,
     "plans_total": 6,
-    "tests_passed": 41,
-    "tests_total": 41,
+    "tests_passed": 44,
+    "tests_total": 44,
     "modules": 7,
     "days": 1,
     "history": {
@@ -52,10 +52,12 @@
         35,
         41,
         41,
-        41
+        41,
+        44
       ],
       "modules": [
         8,
+        7,
         7,
         7
       ]
@@ -88,22 +90,40 @@
     },
     {
       "date": "2026-12-16",
+      "kind": "review_fixed",
+      "text_vi": "Review: 2 lỗi quan trọng → đã sửa",
+      "text_en": "Review: 2 important bugs → fixed"
+    },
+    {
+      "date": "2026-12-16",
+      "kind": "plan_done",
+      "text_vi": "Plan 2 hoàn thành",
+      "text_en": "Plan 2 complete"
+    },
+    {
+      "date": "2026-12-16",
       "kind": "tests_changed",
       "text_vi": "Test: 35 → 41",
       "text_en": "Tests: 35 → 41"
+    },
+    {
+      "date": "2026-12-16",
+      "kind": "tests_changed",
+      "text_vi": "Test: 41 → 44",
+      "text_en": "Tests: 41 → 44"
     }
   ],
   "activity": [
     {
       "date": "2026-12-16",
-      "commits": 20
+      "commits": 29
     }
   ],
   "tests_history": [
     {
       "date": "2026-12-16",
-      "passed": 41,
-      "total": 41
+      "passed": 44,
+      "total": 44
     }
   ]
 }
