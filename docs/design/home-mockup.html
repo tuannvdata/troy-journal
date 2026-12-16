@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Troy Journal</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#07090d;--card:rgba(19,25,35,.82);--line:#ffffff1c;--txt:#dfe5ee;--mut:#8a94a3;--amb:#f59e0b;--amb2:#ffc46b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:Inter,system-ui}
+body{background:radial-gradient(ellipse 60% 50% at 50% 30%,#18233a 0%,#0c111a 55%,var(--bg) 100%);min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:60px 60px}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 24px 60px;position:relative}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+h1{font-weight:300;font-size:34px;margin:0 0 6px;color:#fff;letter-spacing:.01em}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--amb);box-shadow:0 0 10px var(--amb);margin-right:6px}
+.lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0c1016}
+.lang button{font:inherit;background:none;border:0;color:var(--mut);padding:8px 14px;cursor:pointer}
+.lang button.on{color:#fff;background:#ffffff10;box-shadow:inset 0 -2px 0 var(--amb)}
+.glass{background:var(--card);border:1px solid var(--line);border-radius:12px;backdrop-filter:blur(12px);box-shadow:0 10px 40px #0007,inset 0 1px 0 #ffffff12}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0}
+.stat{padding:14px 16px}
+.stat .n{font-size:32px;font-weight:300;color:#fff;margin-top:6px}
+.stat .n small{font-size:13px;color:var(--mut);margin-left:4px}
+.bars{display:flex;gap:2px;align-items:flex-end;height:22px;float:right;margin-top:-26px}
+.bars i{width:2px;background:#ffffff70;display:block;border-radius:1px}.bars i:last-child{background:#ff8a3a}
+.map{position:relative;height:300px;padding:14px 16px;overflow:hidden}
+.map canvas{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;transform:translate(-50%,-50%);width:150px;padding:10px 12px;font-size:12.5px;z-index:2}
+.node b{display:block;font-weight:400;color:#fff;font-size:13.5px;margin-top:3px}
+.node.done{border-color:#f59e0b66}.node.active{border-color:#fff8;box-shadow:0 0 30px #f59e0b33}
+.node.todo{opacity:.55}
+.cols{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-top:14px}
+.post{padding:16px 18px;border-bottom:1px solid #ffffff0d;cursor:pointer}
+.post:last-child{border-bottom:0}
+.post:hover{background:#ffffff06}
+.post h3{margin:6px 0 4px;font-weight:400;color:#fff;font-size:17px}
+.post p{margin:0;color:#aab3c2;font-size:13.5px;line-height:1.55}
+.tag{color:var(--amb2)}
+.ms{padding:10px 16px;display:flex;gap:12px;align-items:center;font-size:13px;border-bottom:1px solid #ffffff0a}
+.ms .d{width:8px;height:8px;border-radius:50%;flex:none}
+.ms span:last-child{margin-left:auto}
+.sec{padding:14px 16px 6px;display:flex;justify-content:space-between}
+@media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.map{height:520px}}
+</style></head><body>
+<div class="wrap">
+ <header>
+  <div>
+   <div class="mono">Troy · Development Journal</div>
+   <h1 data-vi="Hành trình xây dựng Troy" data-en="Building Troy">Hành trình xây dựng Troy</h1>
+   <div class="mono"><span class="dot"></span><span data-vi="Đang làm · Plan 2/6 — Màn Trò chuyện" data-en="In progress · Plan 2/6 — Chat screen">Đang làm · Plan 2/6 — Màn Trò chuyện</span></div>
+  </div>
+  <div class="lang"><button class="on" data-l="vi">VI</button><button data-l="en">EN</button></div>
+ </header>
+
+ <section class="stats">
+  <div class="glass stat"><div class="mono" data-vi="Plan hoàn thành" data-en="Plans done">Plan hoàn thành</div><div class="n">1<small>/ 6</small></div><div class="bars"><i style="height:4px"></i><i style="height:4px"></i><i style="height:4px"></i><i style="height:22px"></i></div></div>
+  <div class="glass stat"><div class="mono" data-vi="Test đạt" data-en="Tests passing">Test đạt</div><div class="n">41<small>/ 41</small></div><div class="bars"><i style="height:3px"></i><i style="height:8px"></i><i style="height:14px"></i><i style="height:19px"></i><i style="height:22px"></i></div></div>
+  <div class="glass stat"><div class="mono" data-vi="Thành phần" data-en="Components">Thành phần</div><div class="n">8<small data-vi="module" data-en="modules">module</small></div><div class="bars"><i style="height:6px"></i><i style="height:10px"></i><i style="height:15px"></i><i style="height:22px"></i></div></div>
+  <div class="glass stat"><div class="mono" data-vi="Ngày phát triển" data-en="Days building">Ngày phát triển</div><div class="n">1<small data-vi="ngày" data-en="day">ngày</small></div><div class="bars"><i style="height:22px"></i></div></div>
+ </section>
+
+ <section class="glass map" id="map">
+  <div class="mono" style="position:relative;z-index:2" data-vi="Bản đồ tiến trình" data-en="Progress map">Bản đồ tiến trình</div>
+  <canvas id="cv"></canvas>
+ </section>
+
+ <div class="cols">
+  <section class="glass">
+   <div class="sec mono"><span data-vi="Nhật ký" data-en="Journal">Nhật ký</span><span>2</span></div>
+   <article class="post"><div class="mono"><span class="tag">Plan 1</span> · 16.12.2026</div>
+    <h3 data-vi="Lõi của Troy đã chạy: nạp tài liệu, tìm kiếm, trả lời có trích nguồn" data-en="Troy's core runs: ingest, search, answers with citations">Lõi của Troy đã chạy: nạp tài liệu, tìm kiếm, trả lời có trích nguồn</h3>
+    <p data-vi="12 nhiệm vụ, 41 test. Một review độc lập phát hiện 4 lỗi quan trọng — trong đó có việc từ phổ biến như “là”, “của” khiến Troy tưởng đã tìm thấy tài liệu…" data-en="12 tasks, 41 tests. An independent review caught 4 important bugs — including common words like “là” making Troy think it had found something…">12 nhiệm vụ, 41 test. Một review độc lập phát hiện 4 lỗi quan trọng — trong đó có việc từ phổ biến như “là”, “của” khiến Troy tưởng đã tìm thấy tài liệu…</p></article>
+   <article class="post"><div class="mono"><span class="tag">Design</span> · 16.12.2026</div>
+    <h3 data-vi="Tìm diện mạo: từ đường viền SVG cứng tới năng lượng phát sáng" data-en="Finding a face: from stiff SVG outlines to glowing energy">Tìm diện mạo: từ đường viền SVG cứng tới năng lượng phát sáng</h3>
+    <p data-vi="9 phiên bản mockup trong một ngày — WebGL, SVG, rồi Canvas. Bài học: ánh sáng mượt đến từ chồng lớp, không phải bộ lọc blur…" data-en="9 mockup iterations in one day — WebGL, SVG, then Canvas. Lesson: smooth light comes from stacked layers, not blur filters…">9 phiên bản mockup trong một ngày — WebGL, SVG, rồi Canvas. Bài học: ánh sáng mượt đến từ chồng lớp, không phải bộ lọc blur…</p></article>
+  </section>
+  <section class="glass">
+   <div class="sec mono"><span data-vi="Mốc tự động" data-en="Auto milestones">Mốc tự động</span><span>sync · 2m</span></div>
+   <div class="ms"><span class="d" style="background:#ffc46b;box-shadow:0 0 8px #ffc46b"></span><span data-vi="Plan 1 hoàn thành" data-en="Plan 1 complete">Plan 1 hoàn thành</span><span class="mono">16.12</span></div>
+   <div class="ms"><span class="d" style="background:#ff6a4a;box-shadow:0 0 8px #ff6a4a"></span><span data-vi="Review: 4 lỗi quan trọng → đã sửa" data-en="Review: 4 important bugs → fixed">Review: 4 lỗi quan trọng → đã sửa</span><span class="mono">16.12</span></div>
+   <div class="ms"><span class="d" style="background:#fff;box-shadow:0 0 8px #fff"></span><span data-vi="Test: 35 → 41" data-en="Tests: 35 → 41">Test: 35 → 41</span><span class="mono">16.12</span></div>
+   <div class="ms"><span class="d" style="background:#ffb35c"></span><span data-vi="Spec v1 được duyệt" data-en="Spec v1 approved">Spec v1 được duyệt</span><span class="mono">16.12</span></div>
+   <div class="ms"><span class="d" style="background:#7f97c4"></span><span data-vi="Chốt diện mạo (mockup v9)" data-en="Visual identity locked (mockup v9)">Chốt diện mạo (mockup v9)</span><span class="mono">16.12</span></div>
+  </section>
+ </div>
+</div>
+
+<script>
+// --- language toggle
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{
+ const l=b.dataset.l;document.documentElement.lang=l;
+ document.querySelectorAll('.lang button').forEach(x=>x.classList.toggle('on',x===b));
+ document.querySelectorAll('[data-'+l+']').forEach(e=>e.textContent=e.dataset[l]);
+ placeNodes();
+});
+
+// --- progress map: 6 plan nodes joined by glowing strands
+const plans=[
+ {vi:'Lõi phía sau',en:'Core backend',s:'done'},
+ {vi:'Màn Trò chuyện',en:'Chat screen',s:'active'},
+ {vi:'Trí nhớ',en:'Memory',s:'todo'},
+ {vi:'Giọng nói',en:'Voice',s:'todo'},
+ {vi:'Connectors',en:'Connectors',s:'todo'},
+ {vi:'Riêng tư + đánh giá',en:'Privacy + eval',s:'todo'},
+];
+const map=document.getElementById('map'),cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let W,H,DPR,pos=[];
+plans.forEach((p,i)=>{const d=document.createElement('div');d.className='glass node '+p.s;d.innerHTML=`<span class="mono">Plan ${i+1} · ${p.s==='done'?'✓':p.s==='active'?'●':'○'}</span><b data-vi="${p.vi}" data-en="${p.en}">${p.vi}</b>`;map.appendChild(d);p.el=d;});
+function placeNodes(){
+ const r=map.getBoundingClientRect();W=r.width;H=r.height;DPR=Math.min(devicePixelRatio||1,2);
+ cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
+ const narrow=W<700;
+ pos=plans.map((p,i)=>narrow?[W/2,70+i*((H-100)/5)]:[90+i*((W-180)/5),H/2+(i%2?38:-38)]);
+ plans.forEach((p,i)=>{p.el.style.left=pos[i][0]+'px';p.el.style.top=pos[i][1]+'px';});
+}
+addEventListener('resize',placeNodes);placeNodes();
+
+const wave=(t,s)=>Math.sin(t*.9+s)*.55+Math.sin(t*1.7+s*2.3)*.3;
+const strands=[];for(let i=0;i<5;i++)for(let k=0;k<6;k++)strands.push({i,k,seed:Math.random()*99,amp:6+Math.random()*14,off:(k-2.5)*5,t:Math.random()});
+const GLOW=[[18,.03],[9,.06],[4,.12],[1.8,.3],[.6,.95]];
+function col(i){const a=plans[i].s,b=plans[i+1].s;if(a==='done'&&b!=='todo')return [255,190,100];if(a==='done')return [255,170,80];return [140,160,200];}
+let T=0,last=performance.now();
+(function loop(now){
+ const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt*2.2;
+ ctx.clearRect(0,0,W,H);ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
+ for(const s of strands){
+  const [x0,y0]=pos[s.i],[x1,y1]=pos[s.i+1],live=plans[s.i].s==='done';
+  const a=wave(T*.6,s.seed)*s.amp,b=wave(T*.5,s.seed+3)*s.amp;
+  const mx=(x0+x1)/2;
+  const p=new Path2D();p.moveTo(x0,y0);p.bezierCurveTo(mx+a,y0+s.off+b,mx-a,y1+s.off-b,x1,y1);
+  const [r,g,bb]=col(s.i),alpha=live?1:.35;
+  for(const [w,o] of GLOW){ctx.lineWidth=w;ctx.strokeStyle=`rgba(${r},${g},${bb},${o*alpha})`;ctx.stroke(p);}
+  if(live){ // bead travelling along the strand
+   s.t=(s.t+dt*.18)%1;const t=s.t,u=1-t;
+   const x=u*u*u*x0+3*u*u*t*(mx+a)+3*u*t*t*(mx-a)+t*t*t*x1, y=u*u*u*y0+3*u*u*t*(y0+s.off+b)+3*u*t*t*(y1+s.off-b)+t*t*t*y1;
+   const gr=ctx.createRadialGradient(x,y,0,x,y,9);gr.addColorStop(0,`rgba(255,255,255,${Math.sin(t*Math.PI)})`);gr.addColorStop(1,'rgba(255,200,120,0)');
+   ctx.fillStyle=gr;ctx.beginPath();ctx.arc(x,y,9,0,7);ctx.fill();
+  }
+ }
+ requestAnimationFrame(loop);
+})(last);
+</script>
+</body></html>
