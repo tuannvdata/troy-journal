@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T11:53:44Z",
+  "updated_at": "2026-12-16T12:04:48Z",
   "started_at": "2026-12-16",
   "plans": [
     {
@@ -19,13 +19,13 @@
       "n": 3,
       "name_vi": "Trí nhớ",
       "name_en": "Memory",
-      "status": "active"
+      "status": "done"
     },
     {
       "n": 4,
       "name_vi": "Giọng nói",
       "name_en": "Voice",
-      "status": "todo"
+      "status": "active"
     },
     {
       "n": 5,
@@ -41,11 +41,11 @@
     }
   ],
   "stats": {
-    "plans_done": 2,
+    "plans_done": 3,
     "plans_total": 6,
-    "tests_passed": 44,
-    "tests_total": 44,
-    "modules": 7,
+    "tests_passed": 68,
+    "tests_total": 68,
+    "modules": 8,
     "days": 1,
     "history": {
       "tests_passed": [
@@ -54,14 +54,16 @@
         41,
         41,
         44,
-        44
+        44,
+        68
       ],
       "modules": [
         8,
         7,
         7,
         7,
-        7
+        7,
+        8
       ]
     }
   },
@@ -104,6 +106,18 @@
     },
     {
       "date": "2026-12-16",
+      "kind": "review_fixed",
+      "text_vi": "Review: 4 lỗi quan trọng → đã sửa",
+      "text_en": "Review: 4 important bugs → fixed"
+    },
+    {
+      "date": "2026-12-16",
+      "kind": "plan_done",
+      "text_vi": "Plan 3 hoàn thành",
+      "text_en": "Plan 3 complete"
+    },
+    {
+      "date": "2026-12-16",
       "kind": "tests_changed",
       "text_vi": "Test: 35 → 41",
       "text_en": "Tests: 35 → 41"
@@ -113,19 +127,25 @@
       "kind": "tests_changed",
       "text_vi": "Test: 41 → 44",
       "text_en": "Tests: 41 → 44"
+    },
+    {
+      "date": "2026-12-16",
+      "kind": "tests_changed",
+      "text_vi": "Test: 44 → 68",
+      "text_en": "Tests: 44 → 68"
     }
   ],
   "activity": [
     {
       "date": "2026-12-16",
-      "commits": 30
+      "commits": 38
     }
   ],
   "tests_history": [
     {
       "date": "2026-12-16",
-      "passed": 44,
-      "total": 44
+      "passed": 68,
+      "total": 68
     }
   ]
 }
