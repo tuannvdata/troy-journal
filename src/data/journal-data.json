@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T13:23:26Z",
+  "updated_at": "2026-12-16T13:41:59Z",
   "started_at": "2026-12-16",
   "plans": [
     {
@@ -37,14 +37,14 @@
       "n": 6,
       "name_vi": "Riêng tư + đánh giá",
       "name_en": "Privacy + eval",
-      "status": "active"
+      "status": "done"
     }
   ],
   "stats": {
-    "plans_done": 5,
+    "plans_done": 6,
     "plans_total": 6,
-    "tests_passed": 108,
-    "tests_total": 108,
+    "tests_passed": 122,
+    "tests_total": 122,
     "modules": 9,
     "days": 1,
     "history": {
@@ -57,7 +57,8 @@
         44,
         68,
         79,
-        108
+        108,
+        122
       ],
       "modules": [
         8,
@@ -66,6 +67,7 @@
         7,
         7,
         8,
+        9,
         9,
         9
       ]
@@ -146,6 +148,12 @@
     },
     {
       "date": "2026-12-16",
+      "kind": "plan_done",
+      "text_vi": "Plan 6 hoàn thành",
+      "text_en": "Plan 6 complete"
+    },
+    {
+      "date": "2026-12-16",
       "kind": "tests_changed",
       "text_vi": "Test: 35 → 41",
       "text_en": "Tests: 35 → 41"
@@ -173,19 +181,25 @@
       "kind": "tests_changed",
       "text_vi": "Test: 79 → 108",
       "text_en": "Tests: 79 → 108"
+    },
+    {
+      "date": "2026-12-16",
+      "kind": "tests_changed",
+      "text_vi": "Test: 108 → 122",
+      "text_en": "Tests: 108 → 122"
     }
   ],
   "activity": [
     {
       "date": "2026-12-16",
-      "commits": 60
+      "commits": 69
     }
   ],
   "tests_history": [
     {
       "date": "2026-12-16",
-      "passed": 108,
-      "total": 108
+      "passed": 122,
+      "total": 122
     }
   ]
 }
