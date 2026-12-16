@@ -63,6 +63,40 @@ h1{font-weight:300;font-size:34px;margin:0 0 6px;color:#fff;letter-spacing:.01em
   <canvas id="cv"></canvas>
  </section>
 
+ <style>
+  .charts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .chart{padding:14px 16px;position:relative}
+  .chart svg{width:100%;height:170px;display:block;margin-top:8px;overflow:visible}
+  .heat{padding:14px 16px;margin-top:14px;overflow-x:auto}
+  .grid7{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,11px);gap:3px;margin-top:12px;width:max-content}
+  .grid7 i{width:11px;height:11px;border-radius:2px;display:block}
+  .legend{display:flex;gap:3px;align-items:center;justify-content:flex-end;margin-top:10px}
+  .legend i{width:11px;height:11px;border-radius:2px;display:block}
+  .tip{position:fixed;pointer-events:none;background:#0b0f16f2;border:1px solid #ffffff26;border-radius:8px;padding:7px 10px;font-size:12px;color:#dfe5ee;display:none;z-index:50;box-shadow:0 8px 24px #000a}
+  .tip b{color:#fff;font-weight:500}
+  .sample{color:#6f7888;font-size:10px}
+  @media(max-width:820px){.charts{grid-template-columns:1fr}}
+ </style>
+
+ <section class="glass heat">
+  <div class="mono" style="display:flex;justify-content:space-between;gap:12px"><span data-vi="Hoạt động phát triển · 12 tháng" data-en="Development activity · 12 months">Hoạt động phát triển · 12 tháng</span><span id="heatTotal"></span></div>
+  <div class="grid7" id="heat"></div>
+  <div class="legend mono"><span data-vi="Ít" data-en="Less" style="margin-right:4px">Ít</span><span id="legendCells" style="display:flex;gap:3px"></span><span data-vi="Nhiều" data-en="More" style="margin-left:4px">Nhiều</span></div>
+ </section>
+
+ <div class="charts">
+  <section class="glass chart">
+   <div class="mono" data-vi="Số test đạt theo thời gian" data-en="Passing tests over time">Số test đạt theo thời gian</div>
+   <svg id="lineChart" viewBox="0 0 520 170" preserveAspectRatio="none"></svg>
+  </section>
+  <section class="glass chart">
+   <div class="mono" data-vi="Commit mỗi ngày · 30 ngày" data-en="Commits per day · 30 days">Commit mỗi ngày · 30 ngày</div>
+   <svg id="barChart" viewBox="0 0 520 170" preserveAspectRatio="none"></svg>
+  </section>
+ </div>
+ <p class="sample mono" data-vi="* Biểu đồ trong mockup dùng dữ liệu mẫu" data-en="* Charts in this mockup use sample data">* Biểu đồ trong mockup dùng dữ liệu mẫu</p>
+ <div class="tip" id="tip"></div>
+
  <div class="cols">
   <section class="glass">
    <div class="sec mono"><span data-vi="Nhật ký" data-en="Journal">Nhật ký</span><span>2</span></div>
@@ -92,6 +126,66 @@ document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('[data-'+l+']').forEach(e=>e.textContent=e.dataset[l]);
  placeNodes();
 });
+
+// --- charts (sample data). Single hue (amber) sequential ramp on dark surface: dim → bright.
+const RAMP=['#161c26','#4a3413','#8a5a12','#c98112','#ffb347'];
+const tip=document.getElementById('tip');
+const lang=()=>document.documentElement.lang||'vi';
+function showTip(e,html){tip.innerHTML=html;tip.style.display='block';tip.style.left=Math.min(innerWidth-180,e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px';}
+function hideTip(){tip.style.display='none';}
+const fmt=d=>d.toLocaleDateString(lang()==='vi'?'vi-VN':'en-US',{day:'2-digit',month:'short',year:'numeric'});
+
+// contribution heatmap: 53 weeks × 7 days
+const today=new Date(2026,11,16),days=[];
+for(let i=370;i>=0;i--){const d=new Date(today);d.setDate(d.getDate()-i);
+ const recent=i<60, c=recent?Math.max(0,Math.round((Math.random()**1.6)*14-3)):(Math.random()<.08?Math.round(Math.random()*3):0);
+ days.push({d,c});}
+while(days[0].d.getDay()!==0)days.shift();
+const lvl=c=>c===0?0:c<3?1:c<6?2:c<10?3:4;
+const heat=document.getElementById('heat');
+days.forEach(x=>{const i=document.createElement('i');i.style.background=RAMP[lvl(x.c)];
+ if(x.c)i.style.boxShadow=`0 0 ${lvl(x.c)*2}px ${RAMP[lvl(x.c)]}88`;
+ i.onmousemove=e=>showTip(e,`<b>${x.c}</b> ${lang()==='vi'?'commit':'commits'} · ${fmt(x.d)}`);i.onmouseleave=hideTip;heat.appendChild(i);});
+RAMP.forEach(c=>{const i=document.createElement('i');i.style.background=c;document.getElementById('legendCells').appendChild(i);});
+const total=days.reduce((s,x)=>s+x.c,0);
+const setTotal=()=>document.getElementById('heatTotal').textContent=lang()==='vi'?`${total} commit`:`${total} commits`;setTotal();
+
+// line: passing tests over time (one series → no legend; title names it)
+const NS='http://www.w3.org/2000/svg',el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.append(e);return e};
+const tests=[[0,0],[2,2],[4,9],[6,16],[8,22],[10,28],[12,35],[14,41]].map(([h,v],i)=>({d:new Date(2026,11,16,9+Math.floor(h/2),(h%2)*30),v,label:['Plan','T1','T2','T4','T6','T8','T12','Review'][i]}));
+function lineChart(){
+ const svg=document.getElementById('lineChart');svg.innerHTML='';
+ const W=520,H=170,L=30,B=22,T=8,max=50,x=i=>L+i*(W-L-8)/(tests.length-1),y=v=>H-B-(v/max)*(H-B-T);
+ for(const g of [0,25,50]){el('line',{x1:L,x2:W,y1:y(g),y2:y(g),stroke:'#ffffff14'},svg);const t=el('text',{x:L-6,y:y(g)+3,'text-anchor':'end',fill:'#6f7888','font-size':10,'font-family':'ui-monospace,Menlo'},svg);t.textContent=g;}
+ const d=tests.map((p,i)=>(i?'L':'M')+x(i)+' '+y(p.v)).join('');
+ el('path',{d:d+`L${x(tests.length-1)} ${H-B}L${L} ${H-B}Z`,fill:'url(#lg)'},svg);
+ const defs=el('defs',{},svg),lg=el('linearGradient',{id:'lg',x1:0,x2:0,y1:0,y2:1},defs);
+ el('stop',{offset:0,'stop-color':'#ffb347','stop-opacity':.28},lg);el('stop',{offset:1,'stop-color':'#ffb347','stop-opacity':0},lg);
+ el('path',{d,fill:'none',stroke:'#ffb347','stroke-width':2,'stroke-linejoin':'round','vector-effect':'non-scaling-stroke'},svg);
+ const last=tests.length-1;el('circle',{cx:x(last),cy:y(tests[last].v),r:4,fill:'#ffb347',stroke:'#131923','stroke-width':2},svg);
+ const lab=el('text',{x:x(last)-6,y:y(tests[last].v)-10,'text-anchor':'end',fill:'#dfe5ee','font-size':11,'font-family':'Inter'},svg);lab.textContent='41';
+ const cross=el('line',{y1:T,y2:H-B,stroke:'#ffffff40','stroke-dasharray':'3 3',visibility:'hidden'},svg);
+ const dot=el('circle',{r:4,fill:'#ffb347',stroke:'#131923','stroke-width':2,visibility:'hidden'},svg);
+ const hit=el('rect',{x:L,y:0,width:W-L,height:H,fill:'transparent'},svg);
+ hit.onmousemove=e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*W,i=Math.max(0,Math.min(last,Math.round((px-L)/((W-L-8)/last))));
+  cross.setAttribute('x1',x(i));cross.setAttribute('x2',x(i));cross.setAttribute('visibility','visible');
+  dot.setAttribute('cx',x(i));dot.setAttribute('cy',y(tests[i].v));dot.setAttribute('visibility','visible');
+  showTip(e,`<b>${tests[i].v}</b> ${lang()==='vi'?'test đạt':'tests passing'} · ${tests[i].label}`);};
+ hit.onmouseleave=()=>{cross.setAttribute('visibility','hidden');dot.setAttribute('visibility','hidden');hideTip();};
+}
+// bars: commits per day, last 30 days
+function barChart(){
+ const svg=document.getElementById('barChart');svg.innerHTML='';
+ const W=520,H=170,L=30,B=22,T=8,data=days.slice(-30),max=Math.max(10,...data.map(x=>x.c)),bw=(W-L)/data.length,y=v=>H-B-(v/max)*(H-B-T);
+ for(const g of [0,Math.round(max/2),max]){el('line',{x1:L,x2:W,y1:y(g),y2:y(g),stroke:'#ffffff14'},svg);const t=el('text',{x:L-6,y:y(g)+3,'text-anchor':'end',fill:'#6f7888','font-size':10,'font-family':'ui-monospace,Menlo'},svg);t.textContent=g;}
+ data.forEach((p,i)=>{const h=Math.max(p.c?2:0,H-B-y(p.c)),bx=L+i*bw+1;
+  if(h)el('path',{d:`M${bx} ${H-B}V${H-B-h+2}q0 -2 2 -2h${bw-6}q2 0 2 2V${H-B}Z`,fill:i===data.length-1?'#ff8a3a':'#ffb347','fill-opacity':i===data.length-1?1:.75},svg);
+  const hit=el('rect',{x:L+i*bw,y:T,width:bw,height:H-B-T,fill:'transparent'},svg);
+  hit.onmousemove=e=>showTip(e,`<b>${p.c}</b> ${lang()==='vi'?'commit':'commits'} · ${fmt(p.d)}`);hit.onmouseleave=hideTip;});
+ const t=el('text',{x:W,y:H-4,'text-anchor':'end',fill:'#6f7888','font-size':10,'font-family':'ui-monospace,Menlo'},svg);t.textContent=lang()==='vi'?'hôm nay':'today';
+}
+lineChart();barChart();
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{setTotal();barChart();}));
 
 // --- progress map: 6 plan nodes joined by glowing strands
 const plans=[
