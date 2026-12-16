@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T12:25:23Z",
+  "updated_at": "2026-12-16T13:23:26Z",
   "started_at": "2026-12-16",
   "plans": [
     {
@@ -31,20 +31,20 @@
       "n": 5,
       "name_vi": "Connectors",
       "name_en": "Connectors",
-      "status": "active"
+      "status": "done"
     },
     {
       "n": 6,
       "name_vi": "Riêng tư + đánh giá",
       "name_en": "Privacy + eval",
-      "status": "todo"
+      "status": "active"
     }
   ],
   "stats": {
-    "plans_done": 4,
+    "plans_done": 5,
     "plans_total": 6,
-    "tests_passed": 79,
-    "tests_total": 79,
+    "tests_passed": 108,
+    "tests_total": 108,
     "modules": 9,
     "days": 1,
     "history": {
@@ -56,7 +56,8 @@
         44,
         44,
         68,
-        79
+        79,
+        108
       ],
       "modules": [
         8,
@@ -65,6 +66,7 @@
         7,
         7,
         8,
+        9,
         9
       ]
     }
@@ -132,6 +134,18 @@
     },
     {
       "date": "2026-12-16",
+      "kind": "review_fixed",
+      "text_vi": "Review: 5 lỗi quan trọng → đã sửa",
+      "text_en": "Review: 5 important bugs → fixed"
+    },
+    {
+      "date": "2026-12-16",
+      "kind": "plan_done",
+      "text_vi": "Plan 5 hoàn thành",
+      "text_en": "Plan 5 complete"
+    },
+    {
+      "date": "2026-12-16",
       "kind": "tests_changed",
       "text_vi": "Test: 35 → 41",
       "text_en": "Tests: 35 → 41"
@@ -153,19 +167,25 @@
       "kind": "tests_changed",
       "text_vi": "Test: 68 → 79",
       "text_en": "Tests: 68 → 79"
+    },
+    {
+      "date": "2026-12-16",
+      "kind": "tests_changed",
+      "text_vi": "Test: 79 → 108",
+      "text_en": "Tests: 79 → 108"
     }
   ],
   "activity": [
     {
       "date": "2026-12-16",
-      "commits": 47
+      "commits": 60
     }
   ],
   "tests_history": [
     {
       "date": "2026-12-16",
-      "passed": 79,
-      "total": 79
+      "passed": 108,
+      "total": 108
     }
   ]
 }
