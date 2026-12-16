@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-16T12:04:48Z",
+  "updated_at": "2026-12-16T12:25:23Z",
   "started_at": "2026-12-16",
   "plans": [
     {
@@ -25,13 +25,13 @@
       "n": 4,
       "name_vi": "Giọng nói",
       "name_en": "Voice",
-      "status": "active"
+      "status": "done"
     },
     {
       "n": 5,
       "name_vi": "Connectors",
       "name_en": "Connectors",
-      "status": "todo"
+      "status": "active"
     },
     {
       "n": 6,
@@ -41,11 +41,11 @@
     }
   ],
   "stats": {
-    "plans_done": 3,
+    "plans_done": 4,
     "plans_total": 6,
-    "tests_passed": 68,
-    "tests_total": 68,
-    "modules": 8,
+    "tests_passed": 79,
+    "tests_total": 79,
+    "modules": 9,
     "days": 1,
     "history": {
       "tests_passed": [
@@ -55,7 +55,8 @@
         41,
         44,
         44,
-        68
+        68,
+        79
       ],
       "modules": [
         8,
@@ -63,7 +64,8 @@
         7,
         7,
         7,
-        8
+        8,
+        9
       ]
     }
   },
@@ -118,6 +120,18 @@
     },
     {
       "date": "2026-12-16",
+      "kind": "review_fixed",
+      "text_vi": "Review: 3 lỗi quan trọng → đã sửa",
+      "text_en": "Review: 3 important bugs → fixed"
+    },
+    {
+      "date": "2026-12-16",
+      "kind": "plan_done",
+      "text_vi": "Plan 4 hoàn thành",
+      "text_en": "Plan 4 complete"
+    },
+    {
+      "date": "2026-12-16",
       "kind": "tests_changed",
       "text_vi": "Test: 35 → 41",
       "text_en": "Tests: 35 → 41"
@@ -133,19 +147,25 @@
       "kind": "tests_changed",
       "text_vi": "Test: 44 → 68",
       "text_en": "Tests: 44 → 68"
+    },
+    {
+      "date": "2026-12-16",
+      "kind": "tests_changed",
+      "text_vi": "Test: 68 → 79",
+      "text_en": "Tests: 68 → 79"
     }
   ],
   "activity": [
     {
       "date": "2026-12-16",
-      "commits": 38
+      "commits": 47
     }
   ],
   "tests_history": [
     {
       "date": "2026-12-16",
-      "passed": 68,
-      "total": 68
+      "passed": 79,
+      "total": 79
     }
   ]
 }
