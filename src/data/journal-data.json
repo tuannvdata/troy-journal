@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-22T07:18:52Z",
+  "updated_at": "2026-12-24T17:09:33Z",
   "started_at": "2026-12-16",
   "plans": [
     {
@@ -49,10 +49,10 @@
   "stats": {
     "plans_done": 7,
     "plans_total": 7,
-    "tests_passed": 206,
-    "tests_total": 206,
+    "tests_passed": 213,
+    "tests_total": 213,
     "modules": 9,
-    "days": 7,
+    "days": 9,
     "history": {
       "tests_passed": [
         35,
@@ -70,7 +70,8 @@
         168,
         188,
         202,
-        206
+        206,
+        213
       ],
       "modules": [
         8,
@@ -87,11 +88,18 @@
         9,
         9,
         9,
+        9,
         9
       ]
     }
   },
   "milestones": [
+    {
+      "date": "2026-12-24",
+      "kind": "tests_changed",
+      "text_vi": "Test: 206 → 213",
+      "text_en": "Tests: 206 → 213"
+    },
     {
       "date": "2026-12-22",
       "kind": "tests_changed",
@@ -264,7 +272,7 @@
     },
     {
       "date": "2026-12-22",
-      "commits": 8
+      "commits": 10
     }
   ],
   "tests_history": [
@@ -287,6 +295,11 @@
       "date": "2026-12-22",
       "passed": 206,
       "total": 206
+    },
+    {
+      "date": "2026-12-24",
+      "passed": 213,
+      "total": 213
     }
   ]
 }
